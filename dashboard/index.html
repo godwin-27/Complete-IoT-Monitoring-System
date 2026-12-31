@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="waiting">
+  <header>
+    <h1>Motion Monitor</h1>
+    <time id="clock"></time>
+  </header>
+
+  <main>
+    <!-- Radar dial: 60 readings around the edge, current state in the middle -->
+    <section class="radar">
+      <div class="dial">
+        <div class="ripple"></div>
+        <div class="ripple late"></div>
+        <div class="sweep" id="sweep"></div>
+        <svg id="ticks" viewBox="-200 -200 400 400" role="img"
+             aria-label="Motion in the last 60 readings"></svg>
+        <div class="core" aria-live="polite">
+          <p class="state" id="heroState">Waiting</p>
+          <p class="state-note" id="heroNote">Connecting to the MQTT broker</p>
+        </div>
+      </div>
+      <p class="dial-note" id="stripNote">No readings yet</p>
+      <ul class="legend">
+        <li><i class="key motion"></i>Motion</li>
+        <li><i class="key none"></i>No motion</li>
+        <li><i class="key stored"></i>Stored while offline</li>
+      </ul>
+    </section>
+
+    <div class="side">
+      <!-- The path each reading travels -->
+      <section class="path" aria-label="Signal path">
+        <div class="node" id="sensorNode" data-level="idle">
+          <svg viewBox="0 0 24 24"><path d="M5 17a7 7 0 0 1 14 0zM3 20h18M12 6V3M5.6 8.6 3.5 6.5M18.4 8.6l2.1-2.1"/></svg>
+          <h2>PIR sensor</h2>
+          <p id="sensor">Waiting</p>
+        </div>
+        <div class="link" id="linkSensor"><i></i></div>
+        <div class="node" id="deviceNode" data-level="idle">
+          <svg viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4"/></svg>
+          <h2>ESP32</h2>
+          <p id="device">Waiting</p>
+        </div>
+        <div class="link" id="linkDevice"><i></i></div>
+        <div class="node" id="brokerNode" data-level="idle">
+          <svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 6 6 0 0 1 11.4 1.02A3.5 3.5 0 0 1 17.5 18z"/></svg>
+          <h2>MQTT broker</h2>
+          <p id="broker">Connecting</p>
+        </div>
+        <div class="link" id="linkBroker"><i></i></div>
+        <div class="node" id="screenNode" data-level="idle">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></svg>
+          <h2>This screen</h2>
+          <p id="lastMessage">No data yet</p>
+        </div>
+      </section>
+
+      <section class="figures" aria-label="Key figures">
+        <div>
+          <h2>Motion events</h2>
+          <p class="figure" id="events">–</p>
+          <p class="note">Since the device started</p>
+        </div>
+        <div>
+          <h2>Offline buffer</h2>
+          <p class="figure" id="buffer">–</p>
+          <div class="cells" id="cells"></div>
+          <p class="note" id="bufferNote">Stored readings</p>
+        </div>
+        <div>
+          <h2>Wi-Fi signal</h2>
+          <p class="figure" id="signal">–</p>
+          <div class="bars" id="bars" data-bars="0"><i></i><i></i><i></i><i></i></div>
+          <p class="note">At last report</p>
+        </div>
+      </section>
+
+      <section class="history">
+        <h2>Event history</h2>
+        <div class="table-wrap" tabindex="0">
+          <table>
+            <thead><tr><th>Time</th><th>Event</th><th>Detail</th></tr></thead>
+            <tbody id="history">
+              <tr class="empty"><td colspan="3">Events will appear here</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <dl class="health" aria-label="Device health at last report">
+      <div><dt>Running for</dt><dd id="uptime">–</dd></div>
+      <div><dt>Reconnections</dt><dd id="reconnects">–</dd></div>
+      <div><dt>Lost readings</dt><dd id="dropped">–</dd></div>
+      <div><dt>Last start</dt><dd id="reset">–</dd></div>
+    </dl>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js"
+          integrity="sha384-gf4djWDygxMaQPbjYqXMQ5debULwSwvKASjpxbwePfeJXOWp/h4naSWT4LEX5FwM"
+          crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
