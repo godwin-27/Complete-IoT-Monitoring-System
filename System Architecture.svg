@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#4fd1a0"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="500" rx="14" fill="#0b1418"/>
+  <text x="40" y="52" fill="#eaf1ef" font-size="24" font-weight="600">Complete IoT Monitoring System</text>
+
+  <!-- Boxes -->
+  <g fill="#132026" stroke="#46606a" stroke-width="2">
+    <rect x="40" y="110" width="170" height="80" rx="10"/>
+    <rect x="40" y="220" width="170" height="80" rx="10"/>
+    <rect x="300" y="110" width="230" height="190" rx="10" stroke="#4fd1a0"/>
+    <rect x="640" y="150" width="170" height="110" rx="10" stroke="#4fd1a0"/>
+    <rect x="910" y="150" width="170" height="110" rx="10" stroke="#4fd1a0"/>
+    <rect x="300" y="380" width="230" height="80" rx="10"/>
+    <rect x="40" y="380" width="170" height="80" rx="10"/>
+  </g>
+
+  <!-- Arrows -->
+  <g fill="none" stroke="#4fd1a0" stroke-width="2.5" marker-end="url(#a)">
+    <path d="M210 150H296"/>
+    <path d="M210 260H296"/>
+    <path d="M530 205H636"/>
+    <path d="M810 205H906"/>
+    <path d="M370 300V376"/>
+    <path d="M460 380V304"/>
+    <path d="M300 285H255V420H214"/>
+  </g>
+
+  <g fill="#eaf1ef" font-size="18" font-weight="600" text-anchor="middle">
+    <text x="125" y="145">PIR sensor</text>
+    <text x="125" y="255">Pushbutton</text>
+    <text x="415" y="145">ESP32</text>
+    <text x="725" y="195">MQTT broker</text>
+    <text x="995" y="195">Web dashboard</text>
+    <text x="415" y="415">Offline buffer</text>
+    <text x="125" y="415">Red LED</text>
+  </g>
+  <g fill="#9db0b3" font-size="15" text-anchor="middle">
+    <text x="125" y="170">GPIO 27</text>
+    <text x="125" y="280">GPIO 25, outage test</text>
+    <text x="415" y="175">Reads the sensor every 50 ms</text>
+    <text x="415" y="200">Publishes every second</text>
+    <text x="415" y="225">Reconnects by itself</text>
+    <text x="415" y="250">Wi-Fi details in secrets.h</text>
+    <text x="725" y="222">broker.emqx.io</text>
+    <text x="995" y="222">Browser, MQTT.js</text>
+    <text x="415" y="440">30 readings in RAM</text>
+    <text x="125" y="440">GPIO 26, motion light</text>
+    <text x="585" y="180">Wi-Fi</text>
+    <text x="585" y="232">MQTT 1883</text>
+    <text x="859" y="180">Secure</text>
+    <text x="859" y="232">WSS 8084</text>
+    <text x="355" y="345" text-anchor="end">Store</text>
+    <text x="475" y="345" text-anchor="start">Send later</text>
+  </g>
+  <g fill="#9db0b3" font-size="15">
+    <text x="640" y="330" fill="#eaf1ef" font-weight="600">MQTT topics</text>
+    <text x="640" y="358">upstartinterns/godwin27/iot-monitor/motion</text>
+    <text x="640" y="382">One sensor reading per second</text>
+    <text x="640" y="416">upstartinterns/godwin27/iot-monitor/status</text>
+    <text x="640" y="440">Device health, plus the offline alert (Last Will)</text>
+  </g>
+</svg>
